@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Merge queue",
+    "description": "Tracks the GitHub merge queue of configured repositories in a sidebar panel: entry state, queue position, and pull requests, GitHub-style.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,8 @@
+- insert:
+    - id: merge-queue
+      name: '@shikanime-x/dsh-github-merge-queue'
+      config:
+        repos:
+          - shikanime-labs/skills
+          - shikanime-labs/manifests
+        intervalSeconds: 30
