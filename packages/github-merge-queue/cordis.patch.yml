@@ -1,6 +1,6 @@
 - insert:
-    - id: merge-queue
-      name: '@shikanime-x/dsh-github-merge-queue'
+    - name: "@shikanime-x/dsh-github-merge-queue"
+      id: merge-queue
       config:
         repos:
           - shikanime-labs/skills

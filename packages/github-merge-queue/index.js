@@ -55,7 +55,8 @@ export function resolveGh(preferred) {
       if (existsSync(candidate)) return candidate;
     } else {
       for (const dir of (process.env.PATH ?? "").split(":")) {
-        if (dir && existsSync(`${dir}/${candidate}`)) return `${dir}/${candidate}`;
+        if (dir && existsSync(`${dir}/${candidate}`))
+          return `${dir}/${candidate}`;
       }
     }
   }
@@ -152,7 +153,9 @@ function ghQuery(gh, owner, name) {
       },
       (error, stdout, stderr) => {
         if (error)
-          return reject(new Error(String(stderr || "").trim() || error.message));
+          return reject(
+            new Error(String(stderr || "").trim() || error.message),
+          );
         try {
           const body = JSON.parse(stdout);
           if (Array.isArray(body.errors) && body.errors.length)

@@ -2,15 +2,7 @@
   "name": "@shikanime-x/dsh-github-merge-queue",
   "version": "0.1.0",
   "private": true,
-  "type": "module",
   "description": "Sidebar panel that tracks the GitHub merge queue of configured repositories: entry state, queue position, and pull requests, GitHub-style.",
-  "main": "./index.js",
-  "exports": {
-    ".": "./index.js",
-    "./client": "./client.js",
-    "./icon": "./icon.svg",
-    "./locale/*.json": "./locale/*.json"
-  },
   "files": [
     "index.js",
     "client.js",
@@ -21,6 +13,14 @@
     "README.md",
     "icon.svg"
   ],
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
   "scripts": {
     "test": "node test.mjs"
   },
@@ -32,12 +32,12 @@
       "patch": "./cordis.patch.yml"
     },
     "client": {
-      "platform": "web",
       "immediately": true,
       "inject": [
         "@deepseek-ai/dsh-client-ui-sidebar",
         "@deepseek-ai/dsh-client-ui-layout"
-      ]
+      ],
+      "platform": "web"
     }
   }
 }

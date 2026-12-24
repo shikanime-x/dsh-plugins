@@ -1,6 +1,11 @@
 // Self-check: repo parsing, config validation, snapshot shaping, gh resolution.
 import assert from "node:assert/strict";
-import { normalizeConfig, parseRepo, resolveGh, shapeRepository } from "./index.js";
+import {
+  normalizeConfig,
+  parseRepo,
+  resolveGh,
+  shapeRepository,
+} from "./index.js";
 
 assert.deepEqual(parseRepo("shikanime-labs/skills"), {
   spec: "shikanime-labs/skills",
@@ -19,7 +24,10 @@ assert.throws(() => parseRepo(5), /must be a string/);
 assert.deepEqual(normalizeConfig({}).repos, []);
 assert.equal(normalizeConfig({}).intervalSeconds, 30);
 assert.throws(() => normalizeConfig({ repos: "x" }), /repos must be an array/);
-assert.throws(() => normalizeConfig({ intervalSeconds: 1 }), /between 10 and 3600/);
+assert.throws(
+  () => normalizeConfig({ intervalSeconds: 1 }),
+  /between 10 and 3600/,
+);
 assert.throws(() => normalizeConfig({ ghCommand: 5 }), /must be a string/);
 
 assert.deepEqual(shapeRepository("o/r", null), {
@@ -27,11 +35,14 @@ assert.deepEqual(shapeRepository("o/r", null), {
   ok: false,
   error: "repository not found or not visible",
 });
-assert.deepEqual(shapeRepository("o/r", { nameWithOwner: "o/r", mergeQueue: null }), {
-  spec: "o/r",
-  ok: true,
-  queue: null,
-});
+assert.deepEqual(
+  shapeRepository("o/r", { nameWithOwner: "o/r", mergeQueue: null }),
+  {
+    spec: "o/r",
+    ok: true,
+    queue: null,
+  },
+);
 const shaped = shapeRepository("o/r", {
   nameWithOwner: "o/r",
   mergeQueue: {
