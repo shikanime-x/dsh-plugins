@@ -24,7 +24,7 @@ jobs:
     steps:
       - id: status
         if: ${{ github.event_name == 'push' }}
-        uses: shikanime-labs/actions/status@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+        uses: shikanime-labs/actions/status@df67f64f66caf72d56f76252626b86aac432884b # v11.2.0
         with:
           names: Integration
   nix:
@@ -59,7 +59,7 @@ jobs:
           permission-contents: write
           permission-workflows: write
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/promote@f74d23f45d2b249da391b14b54738d4f168d6fbc # v11.0.0
+      - uses: shikanime-labs/actions/promote@df67f64f66caf72d56f76252626b86aac432884b # v11.2.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
   release:
@@ -81,13 +81,13 @@ jobs:
           permission-contents: write
           permission-workflows: write
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/nix/setup@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+      - uses: shikanime-labs/actions/nix/setup@df67f64f66caf72d56f76252626b86aac432884b # v11.2.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
-      - uses: shikanime-labs/actions/checkout@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+      - uses: shikanime-labs/actions/checkout@df67f64f66caf72d56f76252626b86aac432884b # v11.2.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
-      - uses: shikanime-labs/actions/release@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+      - uses: shikanime-labs/actions/release@df67f64f66caf72d56f76252626b86aac432884b # v11.2.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
           ref: ${{ github.ref_name }}
