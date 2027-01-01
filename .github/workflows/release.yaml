@@ -23,7 +23,7 @@ jobs:
       built: ${{ steps.status.outputs.passed }}
     steps:
       - id: status
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        if: ${{ github.event_name == 'push' }}
         uses: shikanime-labs/actions/status@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
           names: Integration
@@ -63,7 +63,7 @@ jobs:
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: ${{ startsWith(github.ref, 'refs/tags/v') && !failure() && !cancelled() }}
     needs:
       - nix
     permissions:
